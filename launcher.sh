@@ -3,7 +3,7 @@
 export PCDS_CONDA_VER=6.0.1
 
 source /cds/group/pcds/pyps/conda/pcds_conda
-export PYTHONPATH=/cds/home/opr/rixopr/git/lcls2_101824/psdaq:$PYTHONPATH
+export PYTHONPATH=/cds/home/opr/rixopr/git/lcls2_072126/psdaq:$PYTHONPATH
 
 if [[ $# -ne 1 ]]; then
     echo
