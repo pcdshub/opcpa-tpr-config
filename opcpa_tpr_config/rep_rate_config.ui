@@ -268,7 +268,7 @@
              </sizepolicy>
             </property>
             <property name="inputMask">
-             <string>9</string>
+             <string>99</string>
             </property>
             <property name="text">
              <string>0</string>
@@ -494,7 +494,7 @@
         <string>how many goose shots to fire sequencially</string>
        </property>
        <property name="inputMask">
-        <string>9</string>
+        <string>99</string>
        </property>
        <property name="text">
         <string>1</string>
@@ -527,7 +527,7 @@
         <string>first shot to goosing (1 indexed)</string>
        </property>
        <property name="inputMask">
-        <string>9</string>
+        <string>99</string>
        </property>
        <property name="text">
         <string>1</string>

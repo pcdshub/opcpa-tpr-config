@@ -136,7 +136,7 @@ def make_sequence_nc(base_div, start_ts1=True, goose_div=None, goose_len=1, goos
 
     goose_len = validate_goose_len(base_div,goose_div, goose_len)
 
-    fiducial_marker = acRateHzToMarker["60Hz"]
+    fiducial_marker = acRateHzToMarker["1Hz"]
 
     # first sync to starting timeslot
     if start_ts1:
@@ -145,6 +145,8 @@ def make_sequence_nc(base_div, start_ts1=True, goose_div=None, goose_len=1, goos
         timeslot_mask = (1<<3)
     instrset.append(ACRateSync(timeslotm=timeslot_mask, marker=fiducial_marker, occ=1))
     logger.debug(f"ACRateSync(timeslotm={timeslot_mask}, marker={fiducial_marker}, occ=1)")
+
+    fiducial_marker = acRateHzToMarker["60Hz"]
 
     # Linac only fires on TS 1 and 4
     timeslot_mask = (1<<0) | (1<<3)
@@ -218,9 +220,9 @@ def make_base_sequence(offset=None, firstSyncAC=False):
         fiducial_marker = acRateHzToMarker["60Hz"]
         instrset.append(ACRateSync(timeslotm=timeslot_mask, marker=fiducial_marker, occ=1))
         logger.debug(f"ACRateSync(timeslotm={timeslot_mask}, marker={fiducial_marker}, occ=1)")
-        # needed so first offset_request() starts at a 70H marker
-        instrset.append(FixedRateSync(marker="70kH", occ=2))
-        logger.debug("FixedRateSync(marker='70kH', occ=2)")
+        # needed so first offset_request() starts at a 35H marker
+        instrset.append(FixedRateSync(marker="35kH", occ=1))
+        logger.debug("FixedRateSync(marker='35kH', occ=1)")
 
     branch_0 = len(instrset)
     _add_offset_request(instrset, [0, 1, 2, 3], offset) # 70kH + 35kH + 100H + 5H
@@ -270,8 +272,8 @@ def _add_inner_sequence(instrset: list, offset=None, final=False):
     loop_count = spacing_100//spacing_35k - 2
     branch = len(instrset)
     _add_offset_request(instrset, [0], offset) #70kH
-    instrset.append(FixedRateSync(marker="70kH", occ=1))
-    logger.debug("FixedRateSync(marker='70kH', occ=1)")
+    instrset.append(FixedRateSync(marker="35kH", occ=1))
+    logger.debug("FixedRateSync(marker='35kH', occ=1)")
     _add_offset_request(instrset, [0, 1], offset) #70kH + 35KH
     instrset.append(FixedRateSync(marker="70kH", occ=1))
     logger.debug("FixedRateSync(marker='70kH', occ=1)")
